@@ -15,6 +15,17 @@
 | [研发创新](https://huahua-technophile.github.io/GuangDongXiangLong2/RDInnovation/) | 研发专题的页面编排与图文呈现 | [RDInnovation.vue](src/views/RDInnovation.vue) |
 | [媒体中心](https://huahua-technophile.github.io/GuangDongXiangLong2/MediaCenter/) | 本地数据驱动的新闻列表，有编号的条目进入站内详情，带外链的条目跳至来源 | [MediaCenter.vue](src/views/MediaCenter.vue) · [NewsCard.vue](src/components/NewsCard.vue) |
 
+## 选一个产品再回到媒体中心
+
+从[产品列表](https://huahua-technophile.github.io/GuangDongXiangLong2/ProductList/)点开一个产品格，确认详情图片可以切换，再关掉浮层回到列表。随后打开[媒体中心](https://huahua-technophile.github.io/GuangDongXiangLong2/MediaCenter/)，对照栏目里的两类入口。
+
+- 站内条目由应用路由打开。可以从列表点开，也可以验证已生成直接入口的[首条站内详情](https://huahua-technophile.github.io/GuangDongXiangLong2/MediaCenter/1/)。
+- 外链条目跳到新闻来源。发布时核对链接目标和来源标注，尤其是从本地数据改过链接后。
+
+要维护媒体区，可以从 [MediaCenter.vue](src/views/MediaCenter.vue)找到列表读取的位置，再追到 [NewsCard.vue](src/components/NewsCard.vue)里的入口。修改产品列表则从 [ProductList.vue](src/views/ProductList.vue)入手。分别核对这两条路径，能更快定位列表、图片和详情链接的问题。
+
+发布后从首页点进媒体中心，再直接访问和刷新已有的站内详情地址。新增可直接分享的站内详情时，在 [Pages 部署流程](.github/workflows/deploy-pages.yml)核对是否已经生成入口。
+
 ## 在本机运行
 
 需要 Git、Node.js 和 pnpm。现有 Pages 工作流使用 Node.js 20 和 pnpm 9。
