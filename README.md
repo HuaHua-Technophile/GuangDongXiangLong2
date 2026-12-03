@@ -4,16 +4,14 @@
 
 新版前端把公司介绍、产业板块、产品列表和媒体中心整理为独立页面。首页可以逐屏浏览，产品页按类别分屏，每屏内还可以横向切换图片。媒体中心把站内新闻和外部报道放在两个栏目里。
 
-[项目介绍](https://huahua-technophile.github.io/GuangDongXiangLong2/project-intro/) · [原站首页](https://huahua-technophile.github.io/GuangDongXiangLong2/) · [同品牌的另一版源码](https://github.com/HuaHua-Technophile/GuangdongXiangLong)
+[项目介绍](https://huahua-technophile.github.io/GuangDongXiangLong2/project-intro/) · [原站首页](https://huahua-technophile.github.io/GuangDongXiangLong2/) · [另一版源码](https://github.com/HuaHua-Technophile/GuangdongXiangLong)
 
 ## 从哪一页开始
 
-| 页面 | 可以看到什么 | 源码 |
-| --- | --- | --- |
-| [首页](https://huahua-technophile.github.io/GuangDongXiangLong2/) | 逐屏进入企业概览、产业与技术、新闻等内容 | [Home.vue](src/views/Home.vue) |
-| [产品列表](https://huahua-technophile.github.io/GuangDongXiangLong2/ProductList/) | 产品类别分屏浏览，每组有独立的横向图集 | [ProductList.vue](src/views/ProductList.vue) |
-| [研发创新](https://huahua-technophile.github.io/GuangDongXiangLong2/RDInnovation/) | 研发专题的页面编排与图文呈现 | [RDInnovation.vue](src/views/RDInnovation.vue) |
-| [媒体中心](https://huahua-technophile.github.io/GuangDongXiangLong2/MediaCenter/) | 本地数据驱动的新闻列表，有编号的条目进入站内详情，带外链的条目跳至来源 | [MediaCenter.vue](src/views/MediaCenter.vue) · [NewsCard.vue](src/components/NewsCard.vue) |
+- **[首页](https://huahua-technophile.github.io/GuangDongXiangLong2/)**　逐屏进入企业概览、产业与技术、新闻等内容。[Home.vue](src/views/Home.vue)
+- **[产品列表](https://huahua-technophile.github.io/GuangDongXiangLong2/ProductList/)**　产品类别分屏浏览，每组有独立的横向图集。[ProductList.vue](src/views/ProductList.vue)
+- **[研发创新](https://huahua-technophile.github.io/GuangDongXiangLong2/RDInnovation/)**　研发专题的页面编排与图文呈现。[RDInnovation.vue](src/views/RDInnovation.vue)
+- **[媒体中心](https://huahua-technophile.github.io/GuangDongXiangLong2/MediaCenter/)**　本地数据驱动的新闻列表，有编号的条目进入站内详情，带外链的条目跳至来源。[MediaCenter.vue](src/views/MediaCenter.vue) · [NewsCard.vue](src/components/NewsCard.vue)
 
 ## 选一个产品再回到媒体中心
 
