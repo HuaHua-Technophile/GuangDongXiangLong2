@@ -1,0 +1,91 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Build
+        run: pnpm exec vite build --base=/${{ github.event.repository.name }}/
+
+      - name: Rewrite absolute asset paths for project pages
+        env:
+          BASE: /${{ github.event.repository.name }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          base = os.environ["BASE"]
+          prefixes = ["/images/", "/fontmin/", "/iconfont/", "/videos/"]
+          exts = (".html", ".js", ".css", ".json")
+          changed = 0
+          for root, _, files in os.walk("dist"):
+              for fn in files:
+                  if not fn.endswith(exts):
+                      continue
+                  p = os.path.join(root, fn)
+                  try:
+                      s = open(p, encoding="utf-8").read()
+                  except UnicodeDecodeError:
+                      continue
+                  o = s
+                  for pre in prefixes:
+                      s = re.sub(r'(?<![\w.\-/])' + re.escape(pre), base + pre, s)
+                  if s != o:
+                      open(p, "w", encoding="utf-8").write(s)
+                      changed += 1
+          print("rewritten files:", changed, "base:", base)
+          PY
+
+      - name: SPA fallback and nojekyll
+        run: |
+          for r in AboutUs Honor Estate RDInnovation ProductList MediaCenter MediaCenter/1 SustainableDev ContactUs; do
+            mkdir -p "dist/$r"
+            cp dist/index.html "dist/$r/index.html"
+          done
+          touch dist/.nojekyll
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
