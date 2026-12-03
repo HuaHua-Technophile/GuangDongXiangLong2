@@ -7,19 +7,10 @@
     :keyboard="false"
     :mousewheel="false"
     :allowTouchMove="false"
-    :autoplay-delay="3000"
-    :speed="8000"
+    :autoplay-delay="5000"
+    :speed="1600"
     effect="creative"
-    :creativeEffect="{
-      prev: {
-        opacity: 0.8,
-        // scale: 1.2,
-      },
-      next: {
-        opacity: 0,
-        scale: 1.3,
-      },
-    }"
+    :creative-effect="creativeEffect"
     class="position-relative">
     <slot />
   </swiper-container>
@@ -29,6 +20,12 @@
   import { onUnmounted, ref } from "vue";
 
   const fadeChangeSwiper = ref<SwiperContainer>();
+
+  // 自定义元素只识别 kebab-case 属性，对象参数需序列化后传入，否则 creativeEffect 不生效，首屏多张轮播会叠字
+  const creativeEffect = JSON.stringify({
+    prev: { opacity: 0 },
+    next: { opacity: 0, scale: 1.3 },
+  });
 
   // 暴露实例,在需要的时候实例化.若在内层实例化则可能过早
   defineExpose({ swiperContainer: fadeChangeSwiper });
