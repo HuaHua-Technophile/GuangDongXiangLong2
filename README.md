@@ -1,154 +1,42 @@
-<div>
-  <img src="https://imglink.win/image/2025/07/11/GWZNI.webp" width="200" alt="广东香龙香料LOGO.webp">
-  <h1>广东香龙香料有限公司</h1>
-  <p>一家专业从事香精香料研发、生产和销售的高新技术企业</p>
-</div>
+# 广东香龙香料网站 · 新版前端
 
-<!-- Badges -->
-<div>
-  <img src="https://img.shields.io/badge/platform-vue%2Fvite-blue?style=flat" alt="Platform">
-  <img src="https://img.shields.io/github/repo-size/HuaHua-Technophile/GuangdongXiangLong2?style=flat" alt="Repo Size">
-  <img src="https://img.shields.io/github/stars/HuaHua-Technophile/GuangdongXiangLong2?style=flat" alt="Stars">
-  <img src="https://img.shields.io/github/forks/HuaHua-Technophile/GuangdongXiangLong2?style=flat" alt="Forks">
-</div>
+![广东香龙香料新版网站项目封面，右侧为已部署站点首页实拍](docs/showcase/banner.jpg)
 
-## 📖 项目简介
+新版前端把公司介绍、产业板块、产品列表和媒体中心整理为独立页面。首页可以逐屏浏览，产品页按类别分屏，每屏内还可以横向切换图片。媒体中心把站内新闻和外部报道放在两个栏目里。
 
-本项目是 **广东香龙香料有限公司** 的官方网站。该网站旨在展示公司的企业概况、产品与服务、研发实力、新闻动态以及可持续发展理念。
+[项目介绍](https://huahua-technophile.github.io/GuangDongXiangLong2/project-intro/) · [原站首页](https://huahua-technophile.github.io/GuangDongXiangLong2/) · [同品牌的另一版源码](https://github.com/HuaHua-Technophile/GuangdongXiangLong)
 
-广东香龙香料有限公司成立于 2006 年，是香龙集团的核心子公司。业务涵盖烟用香精、食用香精和植物提取物等领域，产品广泛应用于烟草、食品、日化等行业。公司拥有强大的研发实力、先进的生产设备和完善的质量管理体系，致力于为全球客户提供高品质、创新型的香精香料解决方案。
+## 从哪一页开始
 
-## ✨ 技术栈
+| 页面 | 可以看到什么 | 源码 |
+| --- | --- | --- |
+| [首页](https://huahua-technophile.github.io/GuangDongXiangLong2/) | 逐屏进入企业概览、产业与技术、新闻等内容 | [Home.vue](src/views/Home.vue) |
+| [产品列表](https://huahua-technophile.github.io/GuangDongXiangLong2/ProductList/) | 产品类别分屏浏览，每组有独立的横向图集 | [ProductList.vue](src/views/ProductList.vue) |
+| [研发创新](https://huahua-technophile.github.io/GuangDongXiangLong2/RDInnovation/) | 研发专题的页面编排与图文呈现 | [RDInnovation.vue](src/views/RDInnovation.vue) |
+| [媒体中心](https://huahua-technophile.github.io/GuangDongXiangLong2/MediaCenter/) | 本地数据驱动的新闻列表，有编号的条目进入站内详情，带外链的条目跳至来源 | [MediaCenter.vue](src/views/MediaCenter.vue) · [NewsCard.vue](src/components/NewsCard.vue) |
 
-项目采用了一系列现代化前端技术构建，以实现高性能、高交互性的用户体验。
+## 在本机运行
 
-| 分类           | 技术                                                                                                                                                                                                                                                                                                                                                   |
-| :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **核心技术**   | ![Vue3](https://img.shields.io/badge/Vue.js-3.x-4FC08D?style=flat&logo=vuedotjs) ![Vite](https://img.shields.io/badge/Vite-6.x-646CFF?style=flat&logo=vite) ![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat&logo=typescript) ![Vue Router](https://img.shields.io/badge/Vue_Router-4.x-4FC08D?style=flat&logo=vuedotjs)    |
-| **UI 与样式**  | ![Element Plus](https://img.shields.io/badge/Element_Plus-2.x-409EFF?style=flat&logo=element-plus) ![Bootstrap](https://img.shields.io/badge/Bootstrap-5.x-7952B3?style=flat&logo=bootstrap) ![Sass](https://img.shields.io/badge/Sass-1.x-CC6699?style=flat&logo=sass) ![Animate.css](https://img.shields.io/badge/Animate.css-4.x-35A8A0?style=flat) |
-| **生态与工具** | ![Swiper](https://img.shields.io/badge/Swiper-11.x-6332F6?style=flat) ![CountUp.js](https://img.shields.io/badge/CountUp.js-2.x-F8991D?style=flat) ![Vue-Lazyload](https://img.shields.io/badge/Vue_Lazyload-3.x-4FC08D?style=flat)                                                                                                                    |
+需要 Git、Node.js 和 pnpm。现有 Pages 工作流使用 Node.js 20 和 pnpm 9。
 
-## 📂 目录结构
-
-```
-GuangdongXiangLong2/
-├── public/              # 公共静态资源
-│   ├── fontmin/         # 压缩字体
-│   ├── iconfont/        # 图标字体
-│   └── images/          # 项目图片
-├── src/                 # 项目源代码
-│   ├── components/      # 可复用 Vue 组件
-│   ├── data/            # 静态 JSON 数据
-│   ├── router/          # Vue Router 路由配置
-│   ├── style/           # 全局样式与 SCSS
-│   ├── views/           # 页面级组件
-│   ├── App.vue          # 根组件
-│   └── main.ts          # 应用入口文件
-├── index.html           # 应用 HTML 入口
-├── package.json         # 项目依赖与脚本
-├── pnpm-lock.yaml       # pnpm 锁定文件
-├── tsconfig.json        # TypeScript 配置文件
-└── vite.config.ts       # Vite 配置文件
+```bash
+git clone https://github.com/HuaHua-Technophile/GuangDongXiangLong2.git
+cd GuangDongXiangLong2
+pnpm install --no-frozen-lockfile
+pnpm dev
 ```
 
-## 🚀 项目运行
+浏览器打开 Vite 输出的本地地址。构建命令有两个用途：
 
-1.  **克隆仓库**
+- `pnpm build` 先运行 `vue-tsc -b`，再构建站点。
+- 现有 Pages 工作流运行 `pnpm exec vite build --base=/GuangDongXiangLong2/`，随后处理资源路径，并给选定的站内路由生成可直接访问的入口。
 
-    ```bash
-    git clone https://github.com/HuaHua-Technophile/GuangdongXiangLong2.git
-    cd GuangdongXiangLong2
-    ```
+ 新闻可从媒体中心的列表打开。当前 Pages 工作流只为 `/MediaCenter/1/` 生成独立的新闻详情入口。
 
-2.  **安装依赖** (请确保您已安装 [pnpm](https://pnpm.io/))
+## 源码导航
 
-    > **提示**：如果您尚未安装 `pnpm`，可使用 `npm` 执行以下命令进行全局安装：
-    >
-    > ```bash
-    > npm install -g pnpm
-    > ```
-
-    ```bash
-    pnpm install
-    ```
-
-3.  **启动开发服务器**
-
-    ```bash
-    pnpm dev
-    ```
-
-4.  **构建项目**
-    ```bash
-    pnpm build
-    ```
-
-## 🖼️ 项目预览
-
-<table align="center">
-  <tr>
-    <td><img src="https://imglink.win/image/2025/07/11/G9Jfg.webp"></td>
-    <td><img src="https://imglink.win/image/2025/07/11/G9Hs9.webp"></td>
-    <td><img src="https://imglink.win/image/2025/07/11/G96kP.webp"></td>
-  </tr>
-  <tr>
-    <td><img src="https://imglink.win/image/2025/07/11/G9uc0.webp"></td>
-    <td><img src="https://imglink.win/image/2025/07/11/G9Y6L.webp"></td>
-    <td><img src="https://imglink.win/image/2025/07/11/G9Edf.webp"></td>
-  </tr>
-  <tr>
-    <td><img src="https://imglink.win/image/2025/07/11/G9sVZ.webp"></td>
-    <td><img src="https://imglink.win/image/2025/07/11/G9rFs.webp"></td>
-    <td><img src="https://imglink.win/image/2025/07/11/G9Qex.webp"></td>
-  </tr>
-  <tr>
-    <td><img src="https://imglink.win/image/2025/07/11/G9N8I.webp"></td>
-    <td><img src="https://imglink.win/image/2025/07/11/G9wfu.webp"></td>
-    <td><img src="https://imglink.win/image/2025/07/11/G9irG.webp"></td>
-  </tr>
-  <tr>
-    <td><img src="https://imglink.win/image/2025/07/11/G9ekM.webp"></td>
-    <td><img src="https://imglink.win/image/2025/07/11/G9WCJ.webp"></td>
-    <td><img src="https://imglink.win/image/2025/07/11/G9Bv3.webp"></td>
-  </tr>
-  <tr>
-    <td><img src="https://imglink.win/image/2025/07/11/G95dB.webp"></td>
-    <td><img src="https://imglink.win/image/2025/07/11/G9d3F.webp"></td>
-    <td><img src="https://imglink.win/image/2025/07/11/G9MF1.webp"></td>
-  </tr>
-  <tr>
-    <td><img src="https://imglink.win/image/2025/07/11/G94ei.webp"></td>
-    <td><img src="https://imglink.win/image/2025/07/11/G9o07.webp"></td>
-    <td><img src="https://imglink.win/image/2025/07/11/G9Ifn.webp"></td>
-  </tr>
-  <tr>
-    <td><img src="https://imglink.win/image/2025/07/11/G9krQ.webp"></td>
-    <td><img src="https://imglink.win/image/2025/07/11/G9jjp.webp"></td>
-    <td><img src="https://imglink.win/image/2025/07/11/G9ZCj.webp"></td>
-  </tr>
-  <tr>
-    <td><img src="https://imglink.win/image/2025/07/11/G9AvE.webp"></td>
-    <td><img src="https://imglink.win/image/2025/07/11/G9nMC.webp"></td>
-    <td><img src="https://imglink.win/image/2025/07/11/G903o.webp"></td>
-  </tr>
-  <tr>
-    <td><img src="https://imglink.win/image/2025/07/11/G9Tz6.webp"></td>
-    <td><img src="https://imglink.win/image/2025/07/11/G919X.webp"></td>
-    <td><img src="https://imglink.win/image/2025/07/11/GWq0y.webp"></td>
-  </tr>
-  <tr>
-    <td><img src="https://imglink.win/image/2025/07/11/GWVam.webp"></td>
-    <td><img src="https://imglink.win/image/2025/07/11/GW3Qg.webp"></td>
-    <td><img src="https://imglink.win/image/2025/07/11/GWbj9.webp"></td>
-  </tr>
-  <tr>
-    <td><img src="https://imglink.win/image/2025/07/11/GWU2P.webp"></td>
-    <td><img src="https://imglink.win/image/2025/07/11/GWGv0.webp"></td>
-    <td><img src="https://imglink.win/image/2025/07/11/GWcML.webp"></td>
-  </tr>
-  <tr>
-    <td><img src="https://imglink.win/image/2025/07/11/GW2bf.webp"></td>
-    <td></td>
-    <td></td>
-  </tr>
-</table>
+- [路由定义](src/router/router.ts) 将各页面做成按需导入的路由，并使用 Vite 的 `BASE_URL`。
+- [逐屏浏览组件](src/components/VerticalParallaxSwiper.vue) 定义纵向浏览容器。
+- [静态数据](src/data/) 保存公司内容和新闻。[关于我们菜单](src/data/AboutUs.json) 列出企业概况与企业荣誉两个入口。
+- [图像素材](public/images/) 保存页面使用的图像。
+- [部署工作流](.github/workflows/deploy-pages.yml) 构建并发布当前 GitHub Pages。
