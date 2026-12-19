@@ -2,6 +2,42 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+    <meta name="color-scheme" content="only light">
+    <meta name="darkreader-lock">
+    <style>
+      :root { color-scheme: only light !important }
+      :root[data-bs-theme="dark"] { color-scheme: only dark !important; background: #111b22; color: #eef4f6 }
+
+      :root[data-bs-theme="dark"] {
+        --ink:#eff6f5; --paper:#111b22; --copy:#ccdae5; --soft:#c3d7cf; --quiet:#c3d7cf;
+        --rule:#536672; --line:#627773; --cream:#192c2c; --pale:#1a293c; --tone:#192c2c;
+      }
+
+      [data-bs-theme="dark"] :is(.section-kicker,figcaption,.kicker) { color:#b5dfcb }
+      [data-bs-theme="dark"] :is(.button-light,.button-light:hover,.skip,.button:hover) { color:#132f26 }
+    </style>
+    <script>
+      (() => {
+        const key = "GuangDongXiangLong2-appearance"
+        const root = document.documentElement
+        const system = matchMedia("(prefers-color-scheme: dark)")
+        const scheme = document.querySelector('meta[name="color-scheme"]')
+        let choice
+        try { choice = localStorage.getItem(key) } catch {}
+        function apply() {
+          const mode = ["light", "dark"].includes(choice) ? choice : system.matches ? "dark" : "light"
+          root.dataset.bsTheme = mode
+          scheme.content = "only " + mode
+        }
+        apply()
+        system.addEventListener("change", apply)
+        window.addEventListener("portal-theme", event => {
+          choice = event.detail
+          try { localStorage.setItem(key, choice) } catch {}
+          apply()
+        })
+      })()
+    </script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="广东香龙网站前端的第二版项目记录。浏览首页与产业栏目实拍，了解 Vue 路由、产品分段和媒体中心如何组织线上内容。">
   <meta name="theme-color" content="#eeeee2">
@@ -113,5 +149,8 @@ pnpm dev</code></pre>
       <a href="https://github.com/HuaHua-Technophile/GuangdongXiangLong">同品牌另一站点实现 <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
-</body>
+  <button type="button" aria-label="切换深浅主题"
+      style="position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));border:1px solid currentColor;border-radius:50%;width:42px;height:42px;background:Canvas;color:CanvasText;font-size:22px;cursor:pointer;z-index:1050"
+      onclick="window.dispatchEvent(new CustomEvent('portal-theme',{detail:document.documentElement.dataset.bsTheme==='dark'?'light':'dark'}))">◐</button>
+  </body>
 </html>

@@ -2,6 +2,39 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="color-scheme" content="only light">
+    <meta name="darkreader-lock">
+    <style>
+      :root { color-scheme: only light !important }
+      :root[data-bs-theme="dark"] { color-scheme: only dark !important; background: #111b22; color: #eef4f6 }
+
+      [data-bs-theme="dark"] body { background:#111b22 !important; color:#eef4f6 }
+      [data-bs-theme="dark"] .bg-white { background-color:rgba(12,26,34,max(.82,var(--bs-bg-opacity,1))) !important }
+      [data-bs-theme="dark"] :is(.text-dark,.text-black) { color:#eef4f6 !important }
+      [data-bs-theme="dark"] .text-xlxl { color:#8ce9be !important }
+    </style>
+    <script>
+      (() => {
+        const key = "GuangDongXiangLong2-appearance"
+        const root = document.documentElement
+        const system = matchMedia("(prefers-color-scheme: dark)")
+        const scheme = document.querySelector('meta[name="color-scheme"]')
+        let choice
+        try { choice = localStorage.getItem(key) } catch {}
+        function apply() {
+          const mode = ["light", "dark"].includes(choice) ? choice : system.matches ? "dark" : "light"
+          root.dataset.bsTheme = mode
+          scheme.content = "only " + mode
+        }
+        apply()
+        system.addEventListener("change", apply)
+        window.addEventListener("portal-theme", event => {
+          choice = event.detail
+          try { localStorage.setItem(key, choice) } catch {}
+          apply()
+        })
+      })()
+    </script>
     <link
       rel="icon"
       type="image/svg+xml"
@@ -11,12 +44,15 @@
   </head>
   <body
     style="
-      background-color: rgb(240, 240, 240) !important;
+      background-color: rgb(240, 240, 240);
       width: 100% !important;
       max-width: 100vw !important;
       overflow-x: hidden !important;
     ">
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
+    <button type="button" aria-label="切换深浅主题"
+      style="position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));border:1px solid currentColor;border-radius:50%;width:42px;height:42px;background:Canvas;color:CanvasText;font-size:22px;cursor:pointer;z-index:1050"
+      onclick="window.dispatchEvent(new CustomEvent('portal-theme',{detail:document.documentElement.dataset.bsTheme==='dark'?'light':'dark'}))">◐</button>
   </body>
 </html>
