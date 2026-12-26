@@ -12,10 +12,11 @@
   <a href="#guide-2"><img alt="媒体中心" src="https://img.shields.io/badge/%E5%AA%92%E4%BD%93%E4%B8%AD%E5%BF%83-7250bd?style=flat-square"></a>
 </div>
 
-<table>
-<tr><td>
+<div align="center">
 
 新版用独立路由串起**企业首页、产品图集和媒体中心**。可以直接打开一个产品分类，也可以按企业新闻或行业动态读到站内文章与外部报道。
+
+</div>
 
 <div align="center">
 
@@ -23,10 +24,11 @@
 
 </div>
 
-</td></tr>
-</table>
+<div align="center">
 
 <sub>首页与媒体中心均截自已部署站点。下面列出每个栏目的实页和对应源码。</sub>
+
+</div>
 
 <a name="从哪一页开始"></a>
 
@@ -51,7 +53,11 @@
 2. 进入[媒体中心](https://huahua-technophile.github.io/GuangDongXiangLong2/MediaCenter/)，用页面底部的入口切换栏目。打开一条站内新闻，再返回列表点开一条带来源地址的报道，观察两个入口分别去往哪里。
 3. 用一个新标签打开[首条站内详情](https://huahua-technophile.github.io/GuangDongXiangLong2/MediaCenter/1/)，再刷新一次。这条详情有专门生成的静态入口。
 
-[![媒体中心实拍，底部可见「企业新闻」与「行业动态」两个入口](docs/showcase/media-center.webp)](https://huahua-technophile.github.io/GuangDongXiangLong2/MediaCenter/)
+<div align="center">
+
+[![媒体中心实拍，底部可见「企业新闻」与「行业动态」两个入口](https://cdn.jsdelivr.net/gh/HuaHua-Technophile/GuangDongXiangLong2@main/docs/showcase/media-center.webp)](https://huahua-technophile.github.io/GuangDongXiangLong2/MediaCenter/)
+
+</div>
 
 📰 图片来自已部署的媒体中心，可点图访问。新闻从列表打开，当前 Pages 部署只为 `/MediaCenter/1/` 生成了可以直达和刷新的新闻详情入口。
 
