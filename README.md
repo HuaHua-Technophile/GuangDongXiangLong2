@@ -1,6 +1,6 @@
 <p align="center">
   <a href="#从哪一页开始">
-    <img src="docs/showcase/readme-overview-v3.jpg" alt="广东香龙香料新版截图：左为首页首屏与顶部导航，右为媒体中心首屏。" width="960">
+    <img src="https://cdn.jsdelivr.net/gh/HuaHua-Technophile/GuangDongXiangLong2@main/docs/showcase/readme-overview-v3.jpg" alt="广东香龙香料新版截图：左为首页首屏与顶部导航，右为媒体中心首屏。" width="960">
   </a>
 </p>
 
