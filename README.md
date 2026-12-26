@@ -1,24 +1,36 @@
-<a name="广东香龙香料网站--新版前端"></a>
-
-<a name="香龙香料新版前端"></a>
-
-# 🍃 香龙新版站
-
 <p align="center">
   <a href="#从哪一页开始">
     <img src="docs/showcase/readme-overview-v3.jpg" alt="广东香龙香料新版截图：左为首页首屏与顶部导航，右为媒体中心首屏。" width="960">
   </a>
 </p>
 
+<h1 align="center"><a name="广东香龙香料网站--新版前端"></a><a name="香龙香料新版前端"></a><a name="-香龙新版站"></a>🍃 香龙新版站</h1>
+
+<div align="center">
+  <a href="#guide-3"><img alt="Vue" src="https://img.shields.io/badge/Vue-6252ac?style=flat-square"></a>
+  <a href="#guide-1"><img alt="产品图集" src="https://img.shields.io/badge/%E4%BA%A7%E5%93%81%E5%9B%BE%E9%9B%86-087c90?style=flat-square"></a>
+  <a href="#guide-2"><img alt="媒体中心" src="https://img.shields.io/badge/%E5%AA%92%E4%BD%93%E4%B8%AD%E5%BF%83-7250bd?style=flat-square"></a>
+</div>
+
+<table>
+<tr><td>
+
 新版用独立路由串起**企业首页、产品图集和媒体中心**。可以直接打开一个产品分类，也可以按企业新闻或行业动态读到站内文章与外部报道。
 
-[**打开新版首页**](https://huahua-technophile.github.io/GuangDongXiangLong2/) · [浏览栏目](#从哪一页开始)
+<div align="center">
 
-[项目说明](https://huahua-technophile.github.io/GuangDongXiangLong2/project-intro/) · [本地运行](#在本机运行) · [早期版本](https://github.com/HuaHua-Technophile/GuangdongXiangLong)
+[**打开新版首页**](https://huahua-technophile.github.io/GuangDongXiangLong2/) · [浏览栏目](#从哪一页开始)<br>[项目说明](https://huahua-technophile.github.io/GuangDongXiangLong2/project-intro/) · [本地运行](#在本机运行) · [早期版本](https://github.com/HuaHua-Technophile/GuangdongXiangLong)
+
+</div>
+
+</td></tr>
+</table>
 
 <sub>首页与媒体中心均截自已部署站点。下面列出每个栏目的实页和对应源码。</sub>
 
 <a name="从哪一页开始"></a>
+
+<a name="guide-1"></a>
 
 ## 🧭 从哪一页开始
 
@@ -28,6 +40,8 @@
 - **[媒体中心](https://huahua-technophile.github.io/GuangDongXiangLong2/MediaCenter/)**　先选企业新闻或行业动态，再从列表打开条目。[MediaCenter.vue](src/views/MediaCenter.vue) · [NewsCard.vue](src/components/NewsCard.vue)
 
 <a name="选一个产品再回到媒体中心"></a>
+
+<a name="guide-2"></a>
 
 ## 🗞️ 从产品到媒体中心
 
@@ -44,6 +58,8 @@
 改产品内容时查 [ProductList.vue](src/views/ProductList.vue)。改媒体条目时，先从 [MediaCenter.vue](src/views/MediaCenter.vue) 查看列表读取的位置，再去 [NewsCard.vue](src/components/NewsCard.vue) 核对站内路由和外链判断。新增可直达的详情前，检查部署清单是否已有对应入口。
 
 <a name="在本机运行"></a>
+
+<a name="guide-3"></a>
 
 ## 🛠️ 在本机运行
 
